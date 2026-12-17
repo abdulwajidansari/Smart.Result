@@ -114,14 +114,14 @@ const FrontPageTemplate: React.FC<FrontPageProps> = ({ students }) => {
       <div className="border-4 border-black">
          <div className="bg-green-50 text-center py-1.5 border-b-2 border-black">
             <h1 className="text-xl font-bold text-black mb-0.5 uppercase">सातत्यपूर्ण सर्वकंष मूल्यमापन</h1>
-            <div className="text-base font-bold urdu-text leading-none" dir="rtl">(تشکیلی و تکمیلی قدر پیمائی) اندراج بیاض</div>
+            <div className="text-base font-bold urdu-text leading-[1.8]" dir="rtl">(تشکیلی و تکمیلی قدر پیمائی) اندراج بیاض</div>
          </div>
          <div className="bg-black text-white text-center py-1 flex flex-col items-center">
-            <div className="urdu-text text-lg font-bold leading-tight" dir="rtl">ریکارڈ فائل / رجسٹر</div>
+            <div className="urdu-text text-lg font-bold leading-[1.8]" dir="rtl">ریکارڈ فائل / رجسٹر</div>
             <div className="font-bold text-base leading-tight">नोंदपत्र व नोंदवही</div>
          </div>
          <div className="text-center font-bold text-base py-1 border-b-2 border-black flex flex-col items-center bg-gray-50">
-            <div className="urdu-text text-base leading-tight" dir="rtl">تعلیمی سال {settings.academicYear}</div>
+            <div className="urdu-text text-base leading-[1.8]" dir="rtl">تعلیمی سال {settings.academicYear}</div>
             <div className="text-xs font-normal">Academic Year: {settings.academicYear}</div>
          </div>
 

@@ -39,6 +39,7 @@ input, button, select, textarea {
   letter-spacing: 0;
   word-spacing: 1.5px;
   text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
 }
 
 ::-webkit-scrollbar {
@@ -81,10 +82,19 @@ input, button, select, textarea {
     display: none !important;
   }
 
-  #bulk-container, #antim-nikal-container {
+  .print-root-container,
+  .print-preview-wrapper,
+  #bulk-container,
+  #antim-nikal-container {
     padding: 0 !important;
     margin: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
     background: transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    display: block !important;
     gap: 0 !important;
   }
 
@@ -93,7 +103,33 @@ input, button, select, textarea {
     break-inside: avoid !important;
   }
 
-  .sheet-page, .printable-page, .a4-portrait-page, .a4-landscape-page {
+  .sheet-page, .a4-portrait-page, .a4-landscape-page {
+    page-break-after: always !important;
+    break-after: page !important;
+    margin: 0 auto !important;
+    box-shadow: none !important;
+  }
+
+  .a4-portrait-page {
+    width: 210mm !important;
+    min-width: 210mm !important;
+    max-width: 210mm !important;
+    height: 296mm !important;
+    min-height: 296mm !important;
+    margin: 0 auto !important;
+    border: none !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  .sheet-page:last-child,
+  .a4-portrait-page:last-child,
+  .a4-landscape-page:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  #bulk-container > .printable-page {
     page-break-after: always !important;
     break-after: page !important;
     margin: 0 auto !important;

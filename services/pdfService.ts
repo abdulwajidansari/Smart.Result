@@ -28,15 +28,31 @@ export async function captureElementToJpeg(
     return true;
   };
 
+  const width = element.offsetWidth || element.clientWidth || element.scrollWidth;
+  const height = element.offsetHeight || element.clientHeight || element.scrollHeight;
+
+  // Reset computed auto-margins on the cloned root node so html-to-image
+  // does not shift the page rightward inside the SVG foreignObject.
+  const resetMarginStyle: Partial<CSSStyleDeclaration> = {
+    margin: '0',
+    marginLeft: '0',
+    marginRight: '0',
+    marginTop: '0',
+    marginBottom: '0',
+  };
+
   // Attempt 1: High-fidelity native rasterization with embedded fonts
   try {
     return await htmlToImage.toJpeg(element, {
       quality: 0.98,
       pixelRatio: pixelRatio,
+      width,
+      height,
       backgroundColor: '#ffffff',
       fontEmbedCSS: EMBEDDED_FONTS_CSS,
       filter: filter,
       cacheBust: false,
+      style: resetMarginStyle,
     });
   } catch (err1) {
     console.warn('htmlToImage toJpeg attempt 1 failed:', err1);
@@ -46,10 +62,13 @@ export async function captureElementToJpeg(
   try {
     return await htmlToImage.toPng(element, {
       pixelRatio: Math.min(pixelRatio, 1.8),
+      width,
+      height,
       backgroundColor: '#ffffff',
       fontEmbedCSS: EMBEDDED_FONTS_CSS,
       filter: filter,
       cacheBust: false,
+      style: resetMarginStyle,
     });
   } catch (err2) {
     console.warn('htmlToImage toPng attempt 2 failed:', err2);
@@ -60,9 +79,12 @@ export async function captureElementToJpeg(
     return await htmlToImage.toJpeg(element, {
       quality: 0.95,
       pixelRatio: 1.6,
+      width,
+      height,
       backgroundColor: '#ffffff',
       skipFonts: true,
       filter: filter,
+      style: resetMarginStyle,
     });
   } catch (err3) {
     console.warn('htmlToImage skipFonts attempt 3 failed:', err3);
@@ -76,8 +98,10 @@ export async function captureElementToJpeg(
     allowTaint: true,
     logging: false,
     backgroundColor: '#ffffff',
-    width: element.offsetWidth || element.clientWidth || element.scrollWidth,
-    height: element.offsetHeight || element.clientHeight || element.scrollHeight,
+    width,
+    height,
+    x: 0,
+    y: 0,
     scrollX: 0,
     scrollY: 0
   });
@@ -183,12 +207,22 @@ export async function generateHighQualityPDF({
 
       // Capture page with native browser text rendering
       const imgData = await captureElementToJpeg(page, 2.2);
+      const imgType = imgData.startsWith('data:image/png') ? 'PNG' : 'JPEG';
 
       if (i > 0) {
         pdf.addPage([pageWidthMm, pageHeightMm], orientation);
       }
 
-      pdf.addImage(imgData, 'JPEG', 0, 0, pageWidthMm, pageHeightMm, undefined, 'FAST');
+      // Preserve aspect ratio and center the captured page cleanly inside the target paper size
+      const elWidth = page.offsetWidth || page.clientWidth || pageWidthMm;
+      const elHeight = page.offsetHeight || page.clientHeight || pageHeightMm;
+      const scale = Math.min(pageWidthMm / elWidth, pageHeightMm / elHeight);
+      const drawWidth = elWidth * scale;
+      const drawHeight = elHeight * scale;
+      const offsetX = (pageWidthMm - drawWidth) / 2;
+      const offsetY = (pageHeightMm - drawHeight) / 2;
+
+      pdf.addImage(imgData, imgType, offsetX, offsetY, drawWidth, drawHeight, undefined, 'FAST');
     }
 
     // 5. Save the PDF file

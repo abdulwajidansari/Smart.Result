@@ -41,7 +41,7 @@ const ResultTemplate: React.FC<ResultTemplateProps> = ({ student, id }) => {
            <div className="w-1/2 border-r border-black flex">
               <div className="w-24 border-r border-black bg-gray-50 flex flex-col justify-center text-center p-1">
                  <div className="font-bold">कला</div>
-                 <div className="text-[10px] urdu-text leading-tight" dir="rtl">فنون لطیفہ</div>
+                 <div className="text-[10px] urdu-text leading-[1.8]" dir="rtl">فنون لطیفہ</div>
               </div>
               <div className="flex-1 p-1 flex items-center justify-center text-center urdu-text text-[15px] leading-relaxed" dir="rtl">
                  {desc.art || '-'}
@@ -50,7 +50,7 @@ const ResultTemplate: React.FC<ResultTemplateProps> = ({ student, id }) => {
            <div className="w-1/2 flex">
               <div className="w-24 border-r border-black bg-gray-50 flex flex-col justify-center text-center p-1">
                  <div className="font-bold">कार्यानुभव</div>
-                 <div className="text-[10px] urdu-text leading-tight" dir="rtl">عملی تجربہ</div>
+                 <div className="text-[10px] urdu-text leading-[1.8]" dir="rtl">عملی تجربہ</div>
               </div>
               <div className="flex-1 p-1 flex items-center justify-center text-center urdu-text text-[15px] leading-relaxed" dir="rtl">
                  {desc.workExp || '-'}
@@ -62,7 +62,7 @@ const ResultTemplate: React.FC<ResultTemplateProps> = ({ student, id }) => {
            <div className="w-full flex">
               <div className="w-48 border-r border-black bg-gray-50 flex flex-col justify-center text-center p-1">
                  <div className="font-bold">शा.शिक्षण व आरोग्य</div>
-                 <div className="text-[10px] urdu-text leading-tight" dir="rtl">جسمانیات</div>
+                 <div className="text-[10px] urdu-text leading-[1.8]" dir="rtl">جسمانیات</div>
               </div>
               <div className="flex-1 p-1 flex items-center justify-center text-center urdu-text text-[15px] leading-relaxed" dir="rtl">
                  {desc.health || '-'}
@@ -74,7 +74,7 @@ const ResultTemplate: React.FC<ResultTemplateProps> = ({ student, id }) => {
            <div className="w-1/2 border-r border-black flex">
               <div className="w-24 border-r border-black bg-gray-50 flex flex-col justify-center text-center p-1">
                  <div className="font-bold">विशेष प्रगती</div>
-                 <div className="text-[10px] urdu-text leading-tight" dir="rtl">قابل ذکر ترقی</div>
+                 <div className="text-[10px] urdu-text leading-[1.8]" dir="rtl">قابل ذکر ترقی</div>
               </div>
               <div className="flex-1 p-1 flex items-center justify-center text-center urdu-text text-[15px] leading-relaxed" dir="rtl">
                  {desc.specialProgress || '-'}
@@ -83,7 +83,7 @@ const ResultTemplate: React.FC<ResultTemplateProps> = ({ student, id }) => {
            <div className="w-1/2 flex">
               <div className="w-24 border-r border-black bg-gray-50 flex flex-col justify-center text-center p-1">
                  <div className="font-bold">आवड / छंद</div>
-                 <div className="text-[10px] urdu-text leading-tight" dir="rtl">پسند / مشغلہ</div>
+                 <div className="text-[10px] urdu-text leading-[1.8]" dir="rtl">پسند / مشغلہ</div>
               </div>
               <div className="flex-1 p-1 flex items-center justify-center text-center urdu-text text-[15px] leading-relaxed" dir="rtl">
                  {desc.interest || '-'}
@@ -95,7 +95,7 @@ const ResultTemplate: React.FC<ResultTemplateProps> = ({ student, id }) => {
            <div className="w-1/2 border-r border-black flex">
               <div className="w-24 border-r border-black bg-gray-50 flex flex-col justify-center text-center p-1">
                  <div className="font-bold">सुधारणा आवश्यक</div>
-                 <div className="text-[10px] urdu-text leading-tight" dir="rtl">ضروری اصلاح</div>
+                 <div className="text-[10px] urdu-text leading-[1.8]" dir="rtl">ضروری اصلاح</div>
               </div>
               <div className="flex-1 p-1 flex items-center justify-center text-center urdu-text text-[15px] leading-relaxed" dir="rtl">
                  {desc.improvement || '-'}
@@ -104,7 +104,7 @@ const ResultTemplate: React.FC<ResultTemplateProps> = ({ student, id }) => {
            <div className="w-1/2 flex">
               <div className="w-24 border-r border-black bg-gray-50 flex flex-col justify-center text-center p-1">
                  <div className="font-bold">व्यक्तिमत्व <br/> गुण-विशेष</div>
-                 <div className="text-[10px] urdu-text leading-tight" dir="rtl">شخصیت کی خوبیاں</div>
+                 <div className="text-[10px] urdu-text leading-[1.8]" dir="rtl">شخصیت کی خوبیاں</div>
               </div>
               <div className="flex-1 p-1 flex items-center justify-center text-center urdu-text text-[15px] leading-relaxed" dir="rtl">
                  {desc.personality || '-'}
@@ -196,7 +196,7 @@ const ResultTemplate: React.FC<ResultTemplateProps> = ({ student, id }) => {
               <div className={`${cellStyle} row-span-2 text-base font-bold`}>{term.grade}</div>
               <div className={`${cellStyle} ${rowClass} px-1 bg-white !justify-between flex-row`}>
                 <span className="text-[7px] text-gray-400 font-sans transform -rotate-90">obtain</span>
-                <span className="font-bold text-[13px] urdu-text leading-none" dir="rtl">{mark.nameUrdu}</span>
+                <span className="font-bold text-[13px] urdu-text leading-[1.8]" dir="rtl">{mark.nameUrdu}</span>
               </div>
                {[term.formative.dailyObs, term.formative.oral, term.formative.practical, term.formative.activity, 
                 term.formative.project, isSpecial ? '-' : term.formative.test, term.formative.homework, term.formative.other]

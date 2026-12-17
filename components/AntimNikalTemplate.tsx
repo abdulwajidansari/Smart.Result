@@ -199,7 +199,7 @@ const AntimNikalTemplate: React.FC<AntimNikalTemplateProps> = ({ students }) => 
                      </div>
                    ))}
                 </div>
-                <div className="border-2 border-black px-6 py-2 font-bold text-xl w-full text-center urdu-text" style={{ fontFamily: 'Jameel Noori Nastaleeq' }}>
+                <div className="border-2 border-black px-6 py-2 font-bold text-xl w-full text-center urdu-text">
                    {settings.schoolNameUrdu || 'میونسیپل کارپوریشن اردو اسکول'}
                 </div>
              </div>

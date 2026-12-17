@@ -816,7 +816,7 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 font-['Noto_Nastaliq_Urdu']">
+    <div className="min-h-screen bg-gray-100 font-sans">
       <div className="no-print bg-red-800 text-white p-4 flex flex-col md:flex-row justify-between items-center gap-4 shadow-xl">
         <h1 className="text-2xl font-black flex items-center gap-2 tracking-tight">
           <Smartphone size={32} /> SmartResult 
@@ -862,7 +862,7 @@ const App: React.FC = () => {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto py-6 px-4">
+      <div className="max-w-7xl mx-auto py-6 px-4 print-root-container">
         {view === View.DASHBOARD && renderDashboard()}
         {view === View.CLASS_VIEW && renderClassView()}
         {view === View.ADD && <StudentForm onSave={handleSave} onCancel={() => setView(View.CLASS_VIEW)} />}
@@ -871,6 +871,7 @@ const App: React.FC = () => {
         {view === View.QUICK_MARKS && activeClass && <QuickMarksEntry students={students} activeClass={activeClass} onSave={handleSave} onCancel={() => setView(View.CLASS_VIEW)} />}
         {view === View.RESULT && selectedStudent && (
           <div className="space-y-6">
+            <style media="print">{`@page { size: A4 portrait; margin: 0mm; }`}</style>
             <div className="no-print flex flex-wrap gap-4 items-center justify-between bg-white p-4 rounded-lg shadow border-l-4 border-teal-500">
                <button onClick={() => setView(View.CLASS_VIEW)} className="flex items-center gap-2 text-gray-600 hover:text-black font-bold">
                   <ArrowLeft size={20} /> Back to List
@@ -884,7 +885,7 @@ const App: React.FC = () => {
                      <Printer size={18} /> Print / Save PDF
                   </button>
                   <button 
-                    onClick={() => handleDownloadPDF(`report-card-${selectedStudent.id}`, `Report_Card_${selectedStudent.rollNo}.pdf`, 'portrait', 'legal')} 
+                    onClick={() => handleDownloadPDF(`report-card-${selectedStudent.id}`, `Report_Card_${selectedStudent.rollNo}.pdf`, 'portrait', 'a4')} 
                     disabled={isDownloading}
                     className="bg-teal-600 hover:bg-teal-700 text-white px-5 py-2 rounded-lg font-bold flex items-center gap-2 shadow disabled:opacity-50 transition active:scale-95"
                   >
@@ -892,7 +893,7 @@ const App: React.FC = () => {
                   </button>
                </div>
             </div>
-            <div className="overflow-auto bg-gray-300 p-8 rounded-xl shadow-inner flex justify-center">
+            <div className="overflow-auto bg-gray-300 p-8 rounded-xl shadow-inner flex justify-center print-preview-wrapper">
                <ReportCardTemplate student={selectedStudent} />
             </div>
           </div>
@@ -902,6 +903,9 @@ const App: React.FC = () => {
         
         {(view === View.PRINT_ALL || view === View.PRINT_ALL_RESULTS) && (
           <div className="space-y-6">
+             {view === View.PRINT_ALL_RESULTS && (
+               <style media="print">{`@page { size: A4 portrait; margin: 0mm; }`}</style>
+             )}
              <div className="no-print flex flex-wrap justify-between items-center bg-white p-4 rounded-lg shadow sticky top-20 z-40 gap-2">
                 <button onClick={() => setView(View.CLASS_VIEW)} className="flex items-center gap-2 text-gray-600 hover:text-black font-bold">
                    <ArrowLeft size={20} /> Back to List
@@ -915,7 +919,7 @@ const App: React.FC = () => {
                       <Printer size={18} /> Print / Save PDF
                    </button>
                    <button 
-                     onClick={() => handleDownloadPDF('bulk-container', `${view === View.PRINT_ALL ? 'Nond_Wahi' : 'Results'}_${activeClass?.name || 'Class'}.pdf`, 'portrait', 'legal')} 
+                     onClick={() => handleDownloadPDF('bulk-container', `${view === View.PRINT_ALL ? 'Nond_Wahi' : 'Results'}_${activeClass?.name || 'Class'}.pdf`, 'portrait', view === View.PRINT_ALL ? 'legal' : 'a4')} 
                      disabled={isDownloading}
                      className="bg-teal-600 hover:bg-teal-700 text-white px-5 py-2 rounded-lg font-bold flex items-center gap-2 shadow disabled:opacity-50 transition active:scale-95"
                    >

@@ -107,7 +107,7 @@ const ReportCardTemplate: React.FC<ReportCardTemplateProps> = ({ student, id }) 
         <div className="flex justify-center mb-3">
           <div className="border-4 border-blue-900 rounded-[14px] px-10 py-1.5 shadow-[3px_3px_0px_rgba(30,58,138,1)] text-center bg-blue-50">
             <h1 className="text-[23px] font-bold text-blue-900 leading-snug">
-              वार्षिक प्रगती पत्रक {settings.academicYear || '2025-2026'}
+              प्रथम सत्र प्रगती पत्रक {settings.academicYear || '2025-2026'}
             </h1>
           </div>
         </div>
@@ -147,11 +147,7 @@ const ReportCardTemplate: React.FC<ReportCardTemplateProps> = ({ student, id }) 
             <table style={{ ...tableStyle, border: 'none' }}>
               <thead>
                 <tr>
-                  <th style={{ ...thStyle, width: '78px', borderTop: 'none', borderLeft: 'none' }}>
-                    <div className="urdu-text text-[12px] leading-[1.85] mb-0.5" dir="rtl">دوسری ششماہی</div>
-                    <div className="text-[12px] font-bold">द्वितीय सत्र श्रेणी</div>
-                  </th>
-                  <th style={{ ...thStyle, width: '78px', borderTop: 'none' }}>
+                  <th style={{ ...thStyle, width: '92px', borderTop: 'none', borderLeft: 'none' }}>
                     <div className="urdu-text text-[12px] leading-[1.85] mb-0.5" dir="rtl">پہلی ششماہی</div>
                     <div className="text-[12px] font-bold">प्रथम सत्र श्रेणी</div>
                   </th>
@@ -171,8 +167,7 @@ const ReportCardTemplate: React.FC<ReportCardTemplateProps> = ({ student, id }) 
                   const rowBorderBottom = isLastRow ? { borderBottom: 'none' } : {};
                   return (
                   <tr key={m.id}>
-                    <td style={{ ...tdStyle, borderLeft: 'none', ...rowBorderBottom }} className="text-blue-900 font-bold">{m.term2.grade || '-'}</td>
-                    <td style={{ ...tdStyle, ...rowBorderBottom }} className="text-blue-900 font-bold">{m.term1.grade || '-'}</td>
+                    <td style={{ ...tdStyle, borderLeft: 'none', ...rowBorderBottom }} className="text-blue-900 font-bold">{m.term1.grade || '-'}</td>
                     <td style={{ ...tdStyle, padding: '2px 8px', ...rowBorderBottom }}>
                       <div className="flex items-center justify-between gap-2 w-full" dir="ltr">
                         <span className="text-[11.5px] font-medium text-gray-800 text-left leading-tight min-w-0 flex-1">{m.name}</span>
@@ -190,7 +185,6 @@ const ReportCardTemplate: React.FC<ReportCardTemplateProps> = ({ student, id }) 
                   return (
                   <tr key={`empty-${i}`}>
                     <td style={{ ...tdStyle, borderLeft: 'none', ...rowBorderBottom }}></td>
-                    <td style={{ ...tdStyle, ...rowBorderBottom }}></td>
                     <td style={{ ...tdStyle, ...rowBorderBottom }}></td>
                     <td style={{ ...tdStyle, borderRight: 'none', ...rowBorderBottom }}>{student.marks.length + i + 1}</td>
                   </tr>
@@ -214,7 +208,7 @@ const ReportCardTemplate: React.FC<ReportCardTemplateProps> = ({ student, id }) 
                 <div className="text-[11px]">विशेष प्रगती</div>
               </div>
               <div className="flex-1 px-2 py-1 text-center text-[13px] flex items-center justify-center urdu-text text-blue-950 font-medium leading-[2.0] overflow-hidden" dir="rtl">
-                {student.descriptive.term2.specialProgress || student.descriptive.term1.specialProgress || '-'}
+                {student.descriptive.term1.specialProgress || '-'}
               </div>
             </div>
 
@@ -225,7 +219,7 @@ const ReportCardTemplate: React.FC<ReportCardTemplateProps> = ({ student, id }) 
                 <div className="text-[11px]">आवड / छंद</div>
               </div>
               <div className="flex-1 px-2 py-1 text-center text-[13px] flex items-center justify-center urdu-text text-blue-950 font-medium leading-[2.0] overflow-hidden" dir="rtl">
-                {student.descriptive.term2.interest || student.descriptive.term1.interest || '-'}
+                {student.descriptive.term1.interest || '-'}
               </div>
             </div>
 
@@ -236,7 +230,7 @@ const ReportCardTemplate: React.FC<ReportCardTemplateProps> = ({ student, id }) 
                 <div className="text-[11px]">सुधारणा आवश्यक</div>
               </div>
               <div className="flex-1 px-2 py-1 text-center text-[13px] flex items-center justify-center urdu-text text-blue-950 font-medium leading-[2.0] overflow-hidden" dir="rtl">
-                {student.descriptive.term2.improvement || student.descriptive.term1.improvement || '-'}
+                {student.descriptive.term1.improvement || '-'}
               </div>
             </div>
           </div>

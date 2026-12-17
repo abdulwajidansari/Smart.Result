@@ -129,6 +129,11 @@ input, button, select, textarea {
     break-after: auto !important;
   }
 
+  .final-report-wrapper:not(:last-child) .a4-landscape-page:last-child {
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+
   #bulk-container > .printable-page {
     page-break-after: always !important;
     break-after: page !important;
@@ -138,7 +143,10 @@ input, button, select, textarea {
 
   .a4-landscape-page {
     width: 297mm !important;
-    height: 210mm !important;
+    min-width: 297mm !important;
+    max-width: 297mm !important;
+    height: 209mm !important;
+    min-height: 209mm !important;
     padding: 8mm !important;
     margin: 0 auto !important;
     box-sizing: border-box !important;

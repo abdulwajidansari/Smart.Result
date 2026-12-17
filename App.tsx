@@ -4,6 +4,7 @@ import { getStudents, deleteStudent, saveStudent, getInitialMarks, getInitialDes
 import StudentForm from './components/StudentForm';
 import ResultTemplate from './components/ResultTemplate';
 import ReportCardTemplate from './components/ReportCardTemplate';
+import FinalReportCardTemplate from './components/FinalReportCardTemplate';
 import FrontPageTemplate from './components/FrontPageTemplate';
 import AntimNikalView from './components/AntimNikalView'; 
 import AdminPanel from './components/AdminPanel';
@@ -44,6 +45,7 @@ const App: React.FC = () => {
   const [downloadProgress, setDownloadProgress] = useState({ current: 0, total: 0 });
   
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
+  const [resultType, setResultType] = useState<'sem1' | 'final'>('sem1');
   const [showAttendanceModal, setShowAttendanceModal] = useState(false);
   const [classSubMode, setClassSubMode] = useState<'list' | 'bulk_attendance' | 'bulk_profile' | 'bulk_marks' | 'bulk_lafzi'>('list');
   const [classNotice, setClassNotice] = useState<string | null>(null);
@@ -301,10 +303,10 @@ const App: React.FC = () => {
     const container = document.getElementById('bulk-container');
     if (!container) return;
 
-    // Look for individual cards or pages
-    const directPages = Array.from(
+    const directPagesRaw = Array.from(
       container.querySelectorAll<HTMLElement>('.a4-portrait-page, .a4-landscape-page, .sheet-page, [id^="report-card-"], [id^="nond-wahi-"]')
     );
+    const directPages = directPagesRaw.filter(p => !directPagesRaw.some(parent => parent !== p && parent.contains(p)));
     const pages = directPages.length > 0 ? directPages : Array.from(container.querySelectorAll<HTMLElement>('.printable-page'));
     if (pages.length === 0) return;
 
@@ -321,7 +323,7 @@ const App: React.FC = () => {
       await new Promise(resolve => setTimeout(resolve, 500));
 
       const isNondWahi = view === View.PRINT_ALL;
-      const baseFilename = isNondWahi ? 'Nond_Wahi' : 'Result';
+      const baseFilename = isNondWahi ? 'Nond_Wahi' : (resultType === 'final' ? 'Final_Result' : 'First_Sem_Result');
 
       for (let i = 0; i < pages.length; i++) {
         const page = pages[i] as HTMLElement;
@@ -871,11 +873,37 @@ const App: React.FC = () => {
         {view === View.QUICK_MARKS && activeClass && <QuickMarksEntry students={students} activeClass={activeClass} onSave={handleSave} onCancel={() => setView(View.CLASS_VIEW)} />}
         {view === View.RESULT && selectedStudent && (
           <div className="space-y-6">
-            <style media="print">{`@page { size: A4 portrait; margin: 0mm; }`}</style>
+            <style media="print">{`@page { size: A4 ${resultType === 'final' ? 'landscape' : 'portrait'}; margin: 0mm; }`}</style>
             <div className="no-print flex flex-wrap gap-4 items-center justify-between bg-white p-4 rounded-lg shadow border-l-4 border-teal-500">
                <button onClick={() => setView(View.CLASS_VIEW)} className="flex items-center gap-2 text-gray-600 hover:text-black font-bold">
                   <ArrowLeft size={20} /> Back to List
                </button>
+
+               <div className="inline-flex rounded-lg bg-gray-100 p-1 border border-gray-300" role="tablist" aria-label="Result type">
+                  <button
+                    type="button"
+                    onClick={() => setResultType('sem1')}
+                    className={`px-4 py-1.5 rounded-md text-sm font-bold transition ${
+                      resultType === 'sem1'
+                        ? 'bg-teal-600 text-white shadow'
+                        : 'text-gray-700 hover:text-black'
+                    }`}
+                  >
+                    1st Sem Result <span className="urdu-text mr-1 text-xs">(پہلی ششماہی)</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setResultType('final')}
+                    className={`px-4 py-1.5 rounded-md text-sm font-bold transition ${
+                      resultType === 'final'
+                        ? 'bg-amber-600 text-white shadow'
+                        : 'text-gray-700 hover:text-black'
+                    }`}
+                  >
+                    Final Result <span className="urdu-text mr-1 text-xs">(فائنل رزلٹ)</span>
+                  </button>
+               </div>
+
                <div className="flex flex-wrap gap-2">
                   <button 
                     onClick={() => window.print()} 
@@ -885,16 +913,25 @@ const App: React.FC = () => {
                      <Printer size={18} /> Print / Save PDF
                   </button>
                   <button 
-                    onClick={() => handleDownloadPDF(`report-card-${selectedStudent.id}`, `Report_Card_${selectedStudent.rollNo}.pdf`, 'portrait', 'a4')} 
+                    onClick={() => handleDownloadPDF(
+                      resultType === 'final' ? `final-report-card-${selectedStudent.id}` : `report-card-${selectedStudent.id}`,
+                      `${resultType === 'final' ? 'Final_Result' : 'First_Sem_Result'}_${selectedStudent.rollNo}.pdf`,
+                      resultType === 'final' ? 'landscape' : 'portrait',
+                      'a4'
+                    )} 
                     disabled={isDownloading}
                     className="bg-teal-600 hover:bg-teal-700 text-white px-5 py-2 rounded-lg font-bold flex items-center gap-2 shadow disabled:opacity-50 transition active:scale-95"
                   >
-                     {isDownloading ? <Loader2 size={18} className="animate-spin" /> : <FileText size={18} />} Report Card PDF
+                     {isDownloading ? <Loader2 size={18} className="animate-spin" /> : <FileText size={18} />} {resultType === 'final' ? 'Final Result PDF' : '1st Sem PDF'}
                   </button>
                </div>
             </div>
-            <div className="overflow-auto bg-gray-300 p-8 rounded-xl shadow-inner flex justify-center print-preview-wrapper">
-               <ReportCardTemplate student={selectedStudent} />
+            <div className="overflow-auto bg-gray-300 p-8 rounded-xl shadow-inner print-preview-wrapper">
+               {resultType === 'final' ? (
+                 <FinalReportCardTemplate student={selectedStudent} />
+               ) : (
+                 <ReportCardTemplate student={selectedStudent} />
+               )}
             </div>
           </div>
         )}
@@ -904,12 +941,40 @@ const App: React.FC = () => {
         {(view === View.PRINT_ALL || view === View.PRINT_ALL_RESULTS) && (
           <div className="space-y-6">
              {view === View.PRINT_ALL_RESULTS && (
-               <style media="print">{`@page { size: A4 portrait; margin: 0mm; }`}</style>
+               <style media="print">{`@page { size: A4 ${resultType === 'final' ? 'landscape' : 'portrait'}; margin: 0mm; }`}</style>
              )}
              <div className="no-print flex flex-wrap justify-between items-center bg-white p-4 rounded-lg shadow sticky top-20 z-40 gap-2">
                 <button onClick={() => setView(View.CLASS_VIEW)} className="flex items-center gap-2 text-gray-600 hover:text-black font-bold">
                    <ArrowLeft size={20} /> Back to List
                 </button>
+
+                {view === View.PRINT_ALL_RESULTS && (
+                  <div className="inline-flex rounded-lg bg-gray-100 p-1 border border-gray-300" role="tablist" aria-label="Bulk result type">
+                    <button
+                      type="button"
+                      onClick={() => setResultType('sem1')}
+                      className={`px-4 py-1.5 rounded-md text-sm font-bold transition ${
+                        resultType === 'sem1'
+                          ? 'bg-teal-600 text-white shadow'
+                          : 'text-gray-700 hover:text-black'
+                      }`}
+                    >
+                      1st Sem <span className="urdu-text mr-1 text-xs">(پہلی ششماہی)</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setResultType('final')}
+                      className={`px-4 py-1.5 rounded-md text-sm font-bold transition ${
+                        resultType === 'final'
+                          ? 'bg-amber-600 text-white shadow'
+                          : 'text-gray-700 hover:text-black'
+                      }`}
+                    >
+                      Final Result <span className="urdu-text mr-1 text-xs">(فائنل رزلٹ)</span>
+                    </button>
+                  </div>
+                )}
+
                 <div className="flex flex-wrap gap-2">
                    <button 
                      onClick={() => window.print()} 
@@ -919,7 +984,12 @@ const App: React.FC = () => {
                       <Printer size={18} /> Print / Save PDF
                    </button>
                    <button 
-                     onClick={() => handleDownloadPDF('bulk-container', `${view === View.PRINT_ALL ? 'Nond_Wahi' : 'Results'}_${activeClass?.name || 'Class'}.pdf`, 'portrait', view === View.PRINT_ALL ? 'legal' : 'a4')} 
+                     onClick={() => handleDownloadPDF(
+                       'bulk-container',
+                       `${view === View.PRINT_ALL ? 'Nond_Wahi' : (resultType === 'final' ? 'Final_Results' : 'First_Sem_Results')}_${activeClass?.name || 'Class'}.pdf`,
+                       view === View.PRINT_ALL_RESULTS && resultType === 'final' ? 'landscape' : 'portrait',
+                       view === View.PRINT_ALL ? 'legal' : 'a4'
+                     )} 
                      disabled={isDownloading}
                      className="bg-teal-600 hover:bg-teal-700 text-white px-5 py-2 rounded-lg font-bold flex items-center gap-2 shadow disabled:opacity-50 transition active:scale-95"
                    >
@@ -947,12 +1017,14 @@ const App: React.FC = () => {
                </div>
              )}
 
-             <div id="bulk-container" className="flex flex-col gap-10 bg-gray-300 p-4 md:p-10 rounded-xl">
+             <div id="bulk-container" className="flex flex-col gap-10 bg-gray-300 p-4 md:p-10 rounded-xl overflow-auto">
                 {view === View.PRINT_ALL && <FrontPageTemplate students={students} />}
                 {students.map(s => (
                   <React.Fragment key={s.id}>
                     {view === View.PRINT_ALL ? (
                        <ResultTemplate student={s} id={`nond-wahi-${s.id}`} />
+                    ) : resultType === 'final' ? (
+                       <FinalReportCardTemplate student={s} id={`final-report-card-${s.id}`} />
                     ) : (
                        <ReportCardTemplate student={s} id={`report-card-${s.id}`} />
                     )}

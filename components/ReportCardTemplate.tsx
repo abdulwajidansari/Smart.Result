@@ -68,8 +68,10 @@ const ReportCardTemplate: React.FC<ReportCardTemplateProps> = ({ student, id }) 
     padding: '3px 6px',
     textAlign: 'center',
     fontSize: '14px',
+    minHeight: '36px',
     height: '36px',
     lineHeight: '1.35',
+    verticalAlign: 'middle',
   };
 
   const gradeLegend = [
@@ -173,8 +175,8 @@ const ReportCardTemplate: React.FC<ReportCardTemplateProps> = ({ student, id }) 
                     <td style={{ ...tdStyle, ...rowBorderBottom }} className="text-blue-900 font-bold">{m.term1.grade || '-'}</td>
                     <td style={{ ...tdStyle, padding: '2px 8px', ...rowBorderBottom }}>
                       <div className="flex items-center justify-between gap-2 w-full" dir="ltr">
-                        <span className="text-[12px] font-medium text-gray-800 text-left leading-tight">{m.name}</span>
-                        <span className="urdu-text text-[13.5px] font-semibold text-right leading-[1.85] shrink-0" dir="rtl">{m.nameUrdu}</span>
+                        <span className="text-[11.5px] font-medium text-gray-800 text-left leading-tight min-w-0 flex-1">{m.name}</span>
+                        <span className="urdu-text text-[13px] font-semibold text-right leading-[1.8] whitespace-nowrap shrink-0" dir="rtl">{m.nameUrdu}</span>
                       </div>
                     </td>
                     <td style={{ ...tdStyle, borderRight: 'none', ...rowBorderBottom }}>{i + 1}</td>
